@@ -83,3 +83,5 @@ components:
         memory: 512Mi
     instances:
       dev: {}
+    expose:
+      host: taskboard53-web
