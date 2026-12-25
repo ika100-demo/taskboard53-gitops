@@ -1,0 +1,11 @@
+# Changes here will be overwritten by Copier; AVOID EDITING MANUALLY
+_src_path: gh:ika100/sdlc-foundry/templates/system
+app_name: taskboard53
+cluster_server: https://kubernetes.default.svc
+description: GitOps repo for the taskboard53 system
+dev_observability: lgtm
+docker_registry: ghcr.io/ika100-demo
+github_org: ika100-demo
+owner: ika100-demo
+platform_marketplace_ref: main
+project_name: taskboard53-gitops
