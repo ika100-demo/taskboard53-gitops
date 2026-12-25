@@ -226,3 +226,42 @@ spec:
         managedNamespaceMetadata:
           labels:
             app.kubernetes.io/managed-by: gitops-app
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: taskboard53-addons-prod
+  namespace: argocd
+spec:
+  generators:
+  - list:
+      elements:
+      - name: postgres
+      - name: postgres-backups
+  template:
+    metadata:
+      name: addon-{{name}}-prod
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/ika100-demo/taskboard53-gitops
+        targetRevision: main
+        path: applications/taskboard53/addons/prod/{{name}}
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: taskboard53-prod
+      syncPolicy:
+        automated:
+          prune: false
+          selfHeal: true
+        syncOptions:
+        - CreateNamespace=true
+        managedNamespaceMetadata:
+          labels:
+            app.kubernetes.io/managed-by: gitops-app
+        retry:
+          limit: 10
+          backoff:
+            duration: 30s
+            factor: 2
+            maxDuration: 10m
