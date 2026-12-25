@@ -1,7 +1,7 @@
 ---
 spec_id: 001-persistent-tasks-in-postgres-with-a-web
 title: Persistent tasks in Postgres with a web task list
-status: approved
+status: done
 priority: P1
 shape: system
 ---
@@ -64,3 +64,5 @@ none
 - 2026-12-25 created
 - 2026-12-25 priority P1 proposed: P1: normal bug or feature
 - 2026-12-25 approved
+- 2026-12-25 building
+- 2026-12-25 done
