@@ -12,6 +12,8 @@ data:
     \        endpoint: 0.0.0.0:4318\n  prometheus:\n    config:\n      scrape_configs:\n\
     \      - job_name: taskboard53-api\n        scrape_interval: 30s\n        metrics_path:\
     \ /metrics\n        static_configs:\n        - targets:\n          - taskboard53-api.taskboard53-dev.svc:80\n\
+    \      - job_name: taskboard53-web\n        scrape_interval: 30s\n        metrics_path:\
+    \ /api/metrics\n        static_configs:\n        - targets:\n          - taskboard53-web.taskboard53-dev.svc:80\n\
     processors:\n  memory_limiter:\n    check_interval: 1s\n    limit_percentage:\
     \ 80\n    spike_limit_percentage: 25\n  batch: {}\n  resource:\n    attributes:\n\
     \    - key: deployment.environment\n      value: dev\n      action: upsert\n \
